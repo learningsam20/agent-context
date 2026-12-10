@@ -41,6 +41,10 @@ data/memory/
 **/*_override.tf
 **/*_override.tf.json
 
+# Local tooling / not for this repo
+.github/
+.grok/
+
 # OS / editor
 .DS_Store
 Thumbs.db
