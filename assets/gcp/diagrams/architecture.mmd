@@ -1,0 +1,10 @@
+flowchart TB
+  UI["Chat UI :5776<br/>Sources · Traces · ACL"] --> API["Agent API :5787<br/>LangGraph · OBO · ACL"]
+  API --> SM["Secret Manager"]
+  API --> AS["Agent Search<br/>Discovery Engine"]
+  API --> OR["OpenRouter<br/>chat"]
+  API --> MEM["Vertex Memory Bank<br/>Agent Engine"]
+  API --> Tools["Sample APIs :5786"]
+  API --> LS["LangSmith"]
+  API --> GCS["GCS knowledge bucket"]
+  AS --- GCS

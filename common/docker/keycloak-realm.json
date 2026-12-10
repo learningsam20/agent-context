@@ -1,0 +1,61 @@
+{
+  "realm": "agent-context",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "Engineer" },
+      { "name": "Manager" }
+    ]
+  },
+  "users": [
+    {
+      "username": "engineer",
+      "enabled": true,
+      "email": "engineer@example.com",
+      "firstName": "Eng",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "engineer-pass", "temporary": false }],
+      "realmRoles": ["Engineer"],
+      "attributes": { "user_id": ["engineer-001"] }
+    },
+    {
+      "username": "manager",
+      "enabled": true,
+      "email": "manager@example.com",
+      "firstName": "Mgr",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "manager-pass", "temporary": false }],
+      "realmRoles": ["Manager"],
+      "attributes": { "user_id": ["manager-001"] }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "agent-api",
+      "enabled": true,
+      "secret": "agent-api-secret",
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": true,
+      "publicClient": false,
+      "redirectUris": ["http://localhost:5776/*"],
+      "webOrigins": ["*"]
+    },
+    {
+      "clientId": "sample-apis",
+      "enabled": true,
+      "secret": "sample-apis-secret",
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "publicClient": false
+    },
+    {
+      "clientId": "chat-ui",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:5776/*"],
+      "webOrigins": ["*"]
+    }
+  ]
+}

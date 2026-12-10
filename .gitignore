@@ -1,0 +1,48 @@
+# Secrets / local env (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+**/node_modules/
+**/dist/
+apps/chat-ui/package-lock.json
+
+# Local runtime
+.run/
+data/index/
+data/memory/
+
+# Per-cloud generated env from provision/start
+**/.generated/
+
+# Terraform
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/terraform.tfvars
+**/*.tfvars.json
+**/*.tfplan
+**/crash.log
+**/override.tf
+**/override.tf.json
+**/*_override.tf
+**/*_override.tf.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~

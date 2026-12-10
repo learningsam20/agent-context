@@ -1,0 +1,32 @@
+%% AWS stack architecture — Agent Context (AgentCore)
+flowchart TB
+  subgraph Client
+    UI["Chat UI<br/>React · Vite · :5776<br/>Sources · Traces · ACL panel"]
+  end
+
+  subgraph Control["Control plane (same app)"]
+    API["Agent API :5787<br/>OBO · PII · Guardrails · ACL"]
+    PLAN["Intent planner<br/>Gather → Plan → Act → Cite"]
+    SAMPLE["Sample RBAC APIs :5786"]
+    LS["LangSmith traces"]
+    OR["OpenRouter<br/>chat openrouter/free<br/>embed presets / free"]
+  end
+
+  subgraph AWS["AWS (CLOUD_TARGET=aws)"]
+    SM["Secrets Manager<br/>{prefix}/OPENROUTER-API-KEY"]
+    AOSS["OpenSearch Serverless<br/>index agent-context-chunks-384<br/>interim Foundry IQ stand-in"]
+    S3["S3 seed bucket"]
+    MEM["AgentCore Memory<br/>events + long-term strategies"]
+    KB["Bedrock Knowledge Bases<br/>target when embed RPM &gt; 0"]
+  end
+
+  UI -->|Bearer| API
+  API --> PLAN
+  PLAN --> SAMPLE
+  PLAN --> OR
+  API --> LS
+  API --> SM
+  PLAN --> AOSS
+  PLAN --> MEM
+  AOSS -. later .-> KB
+  S3 -. seed .-> AOSS

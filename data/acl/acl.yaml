@@ -1,0 +1,115 @@
+# Access control — demonstrates role and user-level variance.
+# grant_mode: union = role OR user_id; intersection = role AND user_id
+
+knowledge_bases:
+  - id: kb-eng-runbooks
+    title: Engineering Runbooks
+    path: knowledge/eng-runbooks
+    allowed_roles: [Engineer]
+    allowed_user_ids: [engineer-001, manager-001]
+    grant_mode: union
+    description: Operational runbooks. Engineers by role; manager-001 explicitly granted for incident oversight.
+
+  - id: kb-eng-private-notes
+    title: Engineer Personal Onboarding Notes
+    path: knowledge/eng-private
+    allowed_roles: []
+    allowed_user_ids: [engineer-001]
+    grant_mode: union
+    description: User-ID-only KB. Manager must NOT see this even with Manager role.
+
+  - id: kb-mgr-finance
+    title: Manager Finance Pack
+    path: knowledge/mgr-finance
+    allowed_roles: [Manager]
+    allowed_user_ids: [manager-001]
+    grant_mode: intersection
+    description: Requires Manager role AND manager-001 user id (stricter).
+
+  - id: kb-shared-product
+    title: Shared Product FAQ
+    path: knowledge/shared-product
+    allowed_roles: [Engineer, Manager]
+    allowed_user_ids: []
+    grant_mode: union
+    description: Both roles can read; no user-id restriction.
+
+  - id: kb-mgr-only-hr
+    title: HR Compensation Guidelines
+    path: knowledge/mgr-hr
+    allowed_roles: [Manager]
+    allowed_user_ids: []
+    grant_mode: union
+    description: Role-only Manager KB. Engineers denied.
+
+  - id: kb-dual-grant-demo
+    title: Cross-Functional Launch Checklist
+    path: knowledge/dual-grant
+    allowed_roles: [Engineer]
+    allowed_user_ids: [manager-001]
+    grant_mode: union
+    description: Engineers by role OR manager-001 by user id (shows variance).
+
+policy_docs:
+  - id: pol-code-of-conduct
+    title: Code of Conduct
+    path: policies/code-of-conduct.md
+    allowed_roles: [Engineer, Manager]
+  - id: pol-change-mgmt
+    title: Production Change Management
+    path: policies/change-management.md
+    allowed_roles: [Engineer, Manager]
+  - id: pol-oncall
+    title: Engineering On-Call Policy
+    path: policies/oncall.md
+    allowed_roles: [Engineer]
+  - id: pol-budget
+    title: Quarterly Budget Approval Policy
+    path: policies/budget-approval.md
+    allowed_roles: [Manager]
+  - id: pol-hiring
+    title: Hiring Band & Offer Policy
+    path: policies/hiring-bands.md
+    allowed_roles: [Manager]
+  - id: pol-secret-handling
+    title: Secret & Credential Handling
+    path: policies/secret-handling.md
+    allowed_roles: [Engineer]
+
+skills:
+  - id: skill-deploy-helper
+    allowed_roles: [Engineer]
+    description: Assists with deploy checklist and rollback steps.
+  - id: skill-cost-summary
+    allowed_roles: [Manager]
+    description: Summarizes cloud spend narratives from finance KB.
+  - id: skill-incident-bridge
+    allowed_roles: [Engineer, Manager]
+    description: Shared incident bridge facilitator.
+
+agents:
+  - id: agent-default
+    allowed_roles: [Engineer, Manager]
+  - id: agent-finance-analyst
+    allowed_roles: [Manager]
+  - id: agent-sre-copilot
+    allowed_roles: [Engineer]
+
+mcp_tools:
+  - id: mcp-search-eng
+    allowed_roles: [Engineer]
+  - id: mcp-search-finance
+    allowed_roles: [Manager]
+  - id: mcp-vault-metadata
+    allowed_roles: [Engineer, Manager]
+
+sample_apis:
+  - id: deployments
+    path: /api/v1/deployments
+    allowed_roles: [Engineer]
+  - id: budgets
+    path: /api/v1/budgets
+    allowed_roles: [Manager]
+  - id: incidents
+    path: /api/v1/incidents
+    allowed_roles: [Engineer, Manager]

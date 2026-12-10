@@ -1,0 +1,31 @@
+%% Azure turn data flow — intent-first agent
+sequenceDiagram
+  actor User
+  participant UI as Chat UI :5776
+  participant API as Agent API :5787
+  participant IdP as Keycloak/Ping
+  participant Plan as Intent planner LLM
+  participant Mem as Foundry Memory<br/>eastus2
+  participant IQ as AI Search / Foundry IQ<br/>srch-agentctx-bsc
+  participant Tools as Sample APIs :5786
+  participant KV as Key Vault
+  participant Trace as LangSmith
+
+  User->>UI: Message (Engineer or Manager)
+  UI->>API: Bearer access token
+  API->>IdP: Validate + OBO exchange
+  API->>API: PII redact · guardrails · ACL snapshot
+  API->>KV: Resolve secrets (non-user path)
+  par Gather candidates (ACL-filtered)
+    API->>Mem: Read short-term / episodic / long-term / factual / procedural
+    API->>IQ: Retrieve policies + KBs (kb_or_policy_id filter)
+  end
+  API->>Plan: Intent JSON (use_memory / knowledge / tools / skills)
+  alt Plan selected tools/skills
+    API->>Tools: Only selected sample APIs (deployments / incidents / budgets)
+  end
+  API->>Plan: Generate grounded answer from selected evidence
+  API->>Mem: Write short-term last_turn + episodic last_question
+  API->>Trace: Spans: acl · memory · retrieve · plan · tools · llm · cite
+  API-->>UI: Answer + sources{memory,knowledge,tools,skills} + traces
+  UI-->>User: Markdown · Sources panel · Traces panel

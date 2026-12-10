@@ -1,0 +1,24 @@
+%% Common turn data flow (intent-first)
+sequenceDiagram
+  actor User
+  participant UI as Chat UI
+  participant API as Agent API
+  participant Plan as Intent planner
+  participant Mem as Memory
+  participant KB as Knowledge
+  participant Tools as Tools/Skills
+  participant Trace as LangSmith
+
+  User->>UI: Message
+  UI->>API: Bearer token
+  API->>API: OBO · ACL · PII · guardrails
+  par Gather
+    API->>Mem: Read multi-type memory
+    API->>KB: ACL retrieve
+  end
+  API->>Plan: Intent JSON
+  API->>Tools: Selected only
+  API->>Plan: Generate
+  API->>Mem: Write short-term + episodic
+  API->>Trace: Spans
+  API-->>UI: Answer + sources + traces

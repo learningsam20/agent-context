@@ -1,0 +1,35 @@
+%% Conceptual architecture — cloud-agnostic (intent-first)
+flowchart TB
+  subgraph Clients
+    UI["Chat UI<br/>React · Vite · :5776<br/>Sources · Traces · ACL"]
+  end
+
+  subgraph Control["Agent control plane"]
+    API["Agent API<br/>FastAPI · :5787"]
+    IDP["Identity<br/>Keycloak + Ping OBO"]
+    GR["Guardrails · PII · ACL"]
+    PLAN["Intent planner<br/>Gather → Plan → Act → Cite"]
+    TRACE["LangSmith traces"]
+  end
+
+  subgraph Context["Context stack"]
+    MEM["Memory<br/>short-term · episodic · long-term<br/>factual · procedural"]
+    KNOW["Knowledge<br/>policies · KBs · RAG"]
+    TOOLS["Tools / skills / MCP<br/>+ sample APIs :5786"]
+  end
+
+  subgraph Clouds["Cloud backends — pick one"]
+    AZ["Azure<br/>Key Vault · AI Search / Foundry IQ<br/>Foundry Memory eastus2"]
+    GC["GCP<br/>Secret Manager · Vertex Search"]
+    AW["AWS<br/>Secrets Manager · OpenSearch"]
+  end
+
+  UI -->|Bearer| API
+  API --> IDP
+  API --> GR
+  API --> PLAN
+  PLAN --> MEM
+  PLAN --> KNOW
+  PLAN --> TOOLS
+  API --> TRACE
+  MEM & KNOW --> AZ & GC & AW

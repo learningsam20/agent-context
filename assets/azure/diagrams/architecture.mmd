@@ -1,0 +1,29 @@
+%% Azure stack architecture — Agent Context
+flowchart TB
+  subgraph Client
+    UI["Chat UI<br/>React · Vite · :5776<br/>Sources · Traces · ACL panel"]
+  end
+
+  subgraph Control["Control plane (same app)"]
+    API["Agent API :5787<br/>OBO · PII · Guardrails · ACL"]
+    PLAN["Intent planner<br/>Gather → Plan → Act → Cite"]
+    SAMPLE["Sample RBAC APIs :5786"]
+    LS["LangSmith traces"]
+  end
+
+  subgraph Azure["Azure (CLOUD_TARGET=azure)"]
+    KV["Key Vault<br/>kvagentctx*"]
+    SRCH["AI Search Basic<br/>index agent-context-chunks<br/>KS + KB Foundry IQ"]
+    AIF["AIServices Foundry<br/>aifagentctxeus2 · eastus2"]
+    PROJ["Project agentctx"]
+    MEM["Memory store<br/>agent-context-memory"]
+  end
+
+  UI -->|Bearer| API
+  API --> PLAN
+  PLAN --> SAMPLE
+  API --> LS
+  API --> KV
+  PLAN --> SRCH
+  PLAN --> AIF
+  AIF --> PROJ --> MEM

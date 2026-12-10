@@ -1,0 +1,30 @@
+%% Deployment topology — local vs cloud wrappers
+flowchart LR
+  subgraph Dev["Local / laptop"]
+    ENV[".env non-secrets"]
+    SCR["common/scripts/start.sh"]
+    UI["Chat UI :5776"]
+    API["Agent API :5787"]
+    SAMPLE["Sample APIs :5786"]
+    KC["Keycloak :5788"]
+  end
+
+  subgraph Prov["Per-cloud provision"]
+    TF["Terraform"]
+    GEN[".generated/env<br/>gitignored"]
+    HELM["Helm values overlay"]
+  end
+
+  subgraph Runtime["Cloud runtime"]
+    VAULT["Native vault"]
+    SEARCH["Native search / KB"]
+    MEM["Native memory"]
+    K8S["AKS / GKE / EKS"]
+  end
+
+  ENV --> SCR
+  SCR --> UI & API & SAMPLE & KC
+  TF --> GEN --> SCR
+  TF --> HELM --> K8S
+  K8S --> UI & API
+  API --> VAULT & SEARCH & MEM

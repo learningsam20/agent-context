@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "agent-context-azure.fullname" . }}-config
+  labels:
+    app.kubernetes.io/name: agent-context
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  CLOUD_TARGET: {{ .Values.cloudTarget | quote }}
+  AZURE_TENANT_ID: {{ .Values.azure.tenantId | quote }}
+  AZURE_KEY_VAULT_URL: {{ .Values.azure.keyVaultUrl | quote }}
+  AZURE_SEARCH_ENDPOINT: {{ .Values.azure.searchEndpoint | quote }}
+  AZURE_SEARCH_INDEX: {{ .Values.azure.searchIndex | quote }}
+  CHAT_UI_PORT: {{ .Values.service.chatUiPort | quote }}
+  SAMPLE_API_PORT: {{ .Values.service.sampleApiPort | quote }}
+  AGENT_API_PORT: {{ .Values.service.agentApiPort | quote }}
+  APP_ID: {{ .Values.config.appId | quote }}
+  OPENROUTER_BASE_URL: {{ .Values.config.openrouterBaseUrl | quote }}
+  OPENROUTER_CHAT_MODEL: {{ .Values.config.openrouterChatModel | quote }}
+  KEYCLOAK_REALM: {{ .Values.config.keycloakRealm | quote }}

@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "entities": [
+    {"id": "svc-checkout", "type": "service", "labels": ["checkout", "payments"], "owner_role": "Engineer"},
+    {"id": "svc-billing", "type": "service", "labels": ["billing", "invoices"], "owner_role": "Manager"},
+    {"id": "doc-runbook", "type": "document_class", "labels": ["runbook", "ops"]},
+    {"id": "doc-policy", "type": "document_class", "labels": ["policy", "compliance"]},
+    {"id": "doc-finance", "type": "document_class", "labels": ["finance", "budget", "P&L"]},
+    {"id": "doc-hr", "type": "document_class", "labels": ["hr", "compensation"]},
+    {"id": "mem-procedural", "type": "memory_type", "labels": ["procedural"]},
+    {"id": "mem-factual", "type": "memory_type", "labels": ["factual"]}
+  ],
+  "relations": [
+    {"from": "svc-checkout", "to": "doc-runbook", "type": "documented_by"},
+    {"from": "svc-billing", "to": "doc-finance", "type": "governed_by"},
+    {"from": "doc-policy", "to": "doc-runbook", "type": "constrains"}
+  ]
+}

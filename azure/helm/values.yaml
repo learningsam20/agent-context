@@ -1,0 +1,34 @@
+# Base values. Provision overlay: azure/.generated/helm-values.yaml
+replicaCount: 1
+
+image:
+  repository: agent-context
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  chatUiPort: 5776
+  sampleApiPort: 5786
+  agentApiPort: 5787
+
+cloudTarget: azure
+
+azure:
+  tenantId: ""
+  keyVaultUrl: ""
+  keyVaultName: ""
+  searchEndpoint: ""
+  searchIndex: agent-context-chunks
+  searchApiKeySecretName: azure-search-api-key
+  keyVaultSecretProvider: true
+
+# Non-secret app config (from root .env pattern)
+config:
+  appId: agent-context
+  openrouterBaseUrl: https://openrouter.ai/api/v1
+  openrouterChatModel: openrouter:free
+  keycloakRealm: agent-context
+
+# Secrets must come from Key Vault / sealed secrets — not committed
+secrets:
+  useKeyVault: true

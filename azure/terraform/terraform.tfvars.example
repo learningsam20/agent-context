@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (gitignored) or pass -var / env TF_VAR_*
+prefix            = "agentctx"
+location          = "eastus"
+# tenant_id       = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"  # or rely on az login
+# subscription_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+search_sku        = "free"
+search_index_name = "agent-context-chunks"

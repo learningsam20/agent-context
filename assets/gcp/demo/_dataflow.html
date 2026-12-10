@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>GCP Agent Context — data flow</title>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+  </script>
+  <style>
+    body { margin: 0; background: #f6f4ef; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    header { padding: 28px 40px 8px; }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; color: #1a2332; }
+    p { margin: 8px 0 0; color: #4a5568; font-size: 15px; }
+    .wrap { padding: 12px 40px 40px; }
+    .mermaid { background: #fff; border-radius: 12px; padding: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GCP data flow — Agent Search + Memory Bank</h1>
+    <p>Gather → Plan → Act → Cite · Secret Manager · Agent Search · Vertex Memory Bank · OpenRouter · LangSmith</p>
+  </header>
+  <div class="wrap">
+    <pre class="mermaid">
+sequenceDiagram
+  participant U as User Engineer or Manager
+  participant UI as Chat UI :5776
+  participant API as Agent API :5787
+  participant SM as Secret Manager
+  participant MEM as Memory Bank
+  participant AS as Agent Search
+  participant OR as OpenRouter
+  participant Tools as Sample APIs :5786
+  participant LS as LangSmith
+  U->>UI: Chat + role session
+  UI->>API: Bearer + message
+  API->>SM: Resolve OPENROUTER key
+  API->>MEM: Gather user/app memory
+  API->>AS: ACL-filtered search
+  API->>OR: Plan + answer
+  API->>Tools: OBO tool calls
+  API->>MEM: Write short-term / factual
+  API->>LS: Trace spans
+  API-->>UI: Answer + sources + ACL
+    </pre>
+  </div>
+</body>
+</html>

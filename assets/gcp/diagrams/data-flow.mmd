@@ -1,0 +1,21 @@
+sequenceDiagram
+  participant U as User (Engineer/Manager)
+  participant UI as Chat UI :5776
+  participant API as Agent API :5787
+  participant SM as Secret Manager
+  participant MEM as Memory Bank
+  participant AS as Agent Search
+  participant OR as OpenRouter
+  participant Tools as Sample APIs :5786
+  participant LS as LangSmith
+
+  U->>UI: Chat + role session
+  UI->>API: Bearer + message
+  API->>SM: Resolve OPENROUTER key
+  API->>MEM: Gather user/app memory
+  API->>AS: ACL-filtered search (kb_or_policy_id)
+  API->>OR: Plan + answer (free model)
+  API->>Tools: OBO tool calls (role-gated)
+  API->>MEM: Write short-term / factual
+  API->>LS: Trace spans
+  API-->>UI: Answer + sources + ACL view

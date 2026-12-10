@@ -1,0 +1,31 @@
+%% AWS turn data flow — intent-first agent (AgentCore + AOSS)
+sequenceDiagram
+  actor User
+  participant UI as Chat UI :5776
+  participant API as Agent API :5787
+  participant IdP as Keycloak/Ping
+  participant Plan as Intent planner LLM<br/>openrouter/free
+  participant Mem as AgentCore Memory
+  participant AOSS as OpenSearch Serverless<br/>+ embed presets
+  participant Tools as Sample APIs :5786
+  participant SM as Secrets Manager
+  participant Trace as LangSmith
+
+  User->>UI: Message (Engineer or Manager)
+  UI->>API: Bearer access token
+  API->>IdP: Validate + OBO exchange
+  API->>API: PII redact · guardrails · ACL snapshot
+  API->>SM: Resolve secrets (non-user path)
+  par Gather candidates (ACL-filtered)
+    API->>Mem: list_events / retrieve_memory_records
+    API->>AOSS: knn or BM25 + kb_or_policy_id filter
+  end
+  API->>Plan: Intent JSON (use_memory / knowledge / tools / skills)
+  alt Plan selected tools/skills
+    API->>Tools: Only selected sample APIs (deployments / incidents / budgets)
+  end
+  API->>Plan: Generate grounded answer from selected evidence
+  API->>Mem: create_event short-term write
+  API->>Trace: Spans: acl · memory · retrieve · plan · tools · llm · cite
+  API-->>UI: Answer + sources{memory,knowledge,tools,skills} + traces
+  UI-->>User: Markdown · Sources panel · Traces panel
