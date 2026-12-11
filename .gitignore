@@ -9,6 +9,7 @@
 **/__pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -18,12 +19,19 @@ htmlcov/
 # Node
 **/node_modules/
 **/dist/
-apps/chat-ui/package-lock.json
+**/package-lock.json
+**/yarn.lock
+**/pnpm-lock.yaml
 
-# Local runtime
+# Local runtime / scratch
 .run/
+*.log
+*.tmp
+*.temp
+*.bak
 data/index/
 data/memory/
+**/_dataflow.html
 
 # Per-cloud generated env from provision/start
 **/.generated/
@@ -44,6 +52,9 @@ data/memory/
 # Local tooling / not for this repo
 .github/
 .grok/
+.agents/
+.agent/
+skills-lock.json
 
 # OS / editor
 .DS_Store
